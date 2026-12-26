@@ -3,16 +3,100 @@
     box-sizing: border-box;
     background: #fff;
     color: #1d2327;
-    padding: clamp(16px, 3vw, 36px);
+    padding: 24px 16px 40px;
+    max-width: 1050px;
     min-height: 75vh;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    font-size: 16px;
+    line-height: 1.65;
 }
-.avir-rnw-guide h1, .avir-rnw-guide h2 { color: #1d2327; }
-.avir-rnw-guide p, .avir-rnw-guide li { max-width: 100ch; font-size: 14px; line-height: 1.65; }
-.avir-rnw-guide nav { margin: 24px 0; }
-.avir-rnw-guide nav ul { list-style: disc; padding-inline-start: 24px; }
-.avir-rnw-guide section { margin-top: 28px; }
-.avir-rnw-guide a { color: #135e96; text-decoration: underline; }
+.avir-rnw-guide h1,
+.avir-rnw-guide h2,
+.avir-rnw-guide h3 {
+    color: #1d2327;
+    line-height: 1.3;
+    font-weight: 700;
+    text-transform: none;
+}
+.avir-rnw-guide h1 {
+    font-size: 30px;
+    margin: 0 0 12px;
+    padding: 0;
+}
+.avir-rnw-guide h2 {
+    font-size: 23px;
+    margin: 0 0 18px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid #dcdcde;
+}
+.avir-rnw-guide h3 {
+    font-size: 18px;
+    margin: 26px 0 10px;
+}
+.avir-rnw-guide p,
+.avir-rnw-guide li {
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 78ch;
+}
+.avir-rnw-guide p { margin: 0 0 14px; }
+.avir-rnw-guide ol,
+.avir-rnw-guide ul {
+    margin: 0 0 16px;
+    padding-left: 1.5em;
+}
+.avir-rnw-guide ul { list-style-type: disc; }
+.avir-rnw-guide ol { list-style-type: decimal; }
+.avir-rnw-guide li { margin-bottom: 8px; padding-left: 4px; }
+.avir-rnw-guide strong { font-weight: 700; }
+.avir-rnw-guide code { font-size: .9em; overflow-wrap: anywhere; }
+.avir-rnw-guide nav,
+.avir-rnw-guide section {
+    box-sizing: border-box;
+    border: 1px solid #d0d5d9;
+    border-radius: 6px;
+    background: #fff;
+    margin: 24px 0;
+    padding: 24px 28px;
+    scroll-margin-top: 65px;
+}
+.avir-rnw-guide nav { background: #f7fafb; border-left: 4px solid #148e88; }
+.avir-rnw-guide nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 24px;
+    margin: 0;
+}
+.avir-rnw-guide .avir-rnw-guide-note,
+.avir-rnw-guide .avir-rnw-guide-warning {
+    box-sizing: border-box;
+    padding: 13px 16px;
+    border-left: 4px solid #148e88;
+    background: #f1f9f8;
+    border-radius: 0 4px 4px 0;
+    margin: 18px 0;
+}
+.avir-rnw-guide .avir-rnw-guide-warning {
+    border-left-color: #a66a00;
+    background: #fff8e6;
+}
+.avir-rnw-guide a { color: #135e96; text-decoration: underline; text-underline-offset: 2px; }
+.avir-rnw-guide a:focus,
 .avir-rnw-guide a:focus-visible { outline: 2px solid #135e96; outline-offset: 3px; }
-/* The rest of this documentation screen is white as well. */
+.avir-rnw-guide .avir-rnw-guide-top {
+    margin: 24px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #dcdcde;
+    font-size: 15px;
+}
+.avir-rnw-guide .avir-rnw-guide-return { margin-bottom: 20px; }
+@media (max-width: 782px) {
+    .avir-rnw-guide { padding: 16px 4px 24px; margin-right: 10px; }
+    .avir-rnw-guide h1 { font-size: 26px; }
+    .avir-rnw-guide h2 { font-size: 21px; }
+    .avir-rnw-guide nav,
+    .avir-rnw-guide section { padding: 19px 16px; scroll-margin-top: 60px; }
+    .avir-rnw-guide nav ul { grid-template-columns: minmax(0, 1fr); }
+}
+/* Keep this documentation screen white; this stylesheet is guide-only. */
 #wpcontent, #wpbody-content { background: #fff; }

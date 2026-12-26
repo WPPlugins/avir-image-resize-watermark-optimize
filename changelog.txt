@@ -1,0 +1,79 @@
+AVIR Image Watermark, Resize & Optimize - Release history
+
+= 1.5.2 =
+* Add a compact user manual to the WordPress.org listing.
+* Improve the built-in Setup & User Guide with larger text, clear sections and step-by-step instructions.
+* Update the WordPress.org banner branding without changing plugin functionality.
+
+= 1.5.1 =
+* Address the initial WordPress.org review: validate configuration imports before staging, protect temporary files, escape generated image attributes, and use a prefixed clear-float shortcode.
+* Remove private-site migration and review prompts from the public release. Keep the plugin independent of other installed plugins. Directory-only assets are supplied separately.
+* Keep existing saved watermarks and responsive layout classes. New plugin-owned files use the current uploads directory.
+
+= 1.5.0 =
+* Improved WordPress coding standards compliance, input validation, output escaping and translation support.
+* Preserved automatic settings recovery, media protection, existing image presentation styles and lightbox behavior.
+* Removed unused legacy debugging and file-writing code.
+
+= 1.4.9 =
+* Improve the plugin listing and setup guidance for watermarking, image resizing, JPEG compression, image SEO and responsive presentation.
+* Display the Setup & User Guide on a white background without changing article layouts or the editor styles.
+
+= 1.4.8 =
+* Recover interrupted settings saves automatically when the database connection closes. Show a Check again button when another update is running, without resetting saved settings or interrupting active work.
+* Use clearer settings and upload messages, with technical details kept in the server log. Protect settings reads and exports from overlapping changes.
+
+= 1.4.7 =
+* Show actionable errors instead of a blank settings page for rejected or incomplete submissions. Report upload errors and log unexpected PHP failures with the failed settings step.
+* Save graphic watermarks without generating the resized cache during the settings request. The cache is created as needed during image processing. Preserve existing graphics on upload failure and use the same size limits for new graphics as the preview.
+
+= 1.4.6 =
+* Fixed a recursive upload-directory lookup that could cause an HTTP 500 error when saving a new graphic watermark. Existing settings and watermark storage paths remain unchanged.
+
+= 1.4.5 =
+* Preview current graphic or text watermark settings without saving, including a newly selected logo. Render on a temporary sample without writing a watermark cache.
+* Replace the Classic Editor text menu with a compact image icon, contextual formatting controls, help and native undo support. Reuse responsive classes and leave existing layout stylesheets unchanged.
+* Add filename cleanup for repeated separators, smart quotes and stray invisible characters. Optionally preserve filename capitalization. Include the setting in configuration backups.
+
+= 1.4.4 =
+* Add version-aware configuration export and import with graphic transfer, a review step, safe layout defaults and a pre-import rollback snapshot.
+* Preserve upload filename capitalization for metadata. Add separate title and alt text controls, spacing options and optional video still suffix cleanup.
+* Retain the selected settings tab after saving and add feature discovery and an animated settings loader.
+* Add optional private original-file backups and restoration, per-image processing exclusions, individual processing and duplicate-watermark protection for recorded files.
+* Add optional Classic Editor formatting controls and a clear-float block for the Block Editor. Keep the existing responsive image layout rules.
+* Make Media Library information independent of the Features master switch. Add an occasional, dismissible review invitation on the settings page.
+
+= 1.4.3 =
+* Adopt the AVIR Image Watermark, Resize & Optimize name and AVIR Image Tools menu.
+* Add a guarded migration from the previous plugin folder while retaining existing settings and uploads paths.
+* Make image filename normalization and automatic content float clearance optional; disable both on fresh installations.
+* Enable Media Library information only by default and add guidance for testing theme-dependent features individually.
+* Preview saved text and graphic watermarks without processing Media Library images.
+
+= 1.4.2 =
+* Add native text watermarks with a choice of font family, style, color and relative text height. Keep existing graphic watermark settings when switching types.
+* Generate title-case alternative text from filenames and normalize default Media Library titles for new uploads without replacing distinct custom titles.
+
+= 1.4.1 =
+* Restrict image and watermark file operations to the site's uploads directory and verify batch processing permissions.
+* Keep the previous watermark if a replacement upload fails. Use temporary files when writing processed images.
+* Generate layout CSS from saved settings without rewriting the original stylesheet files.
+* Store new settings snapshots in the database and preserve existing media on uninstall.
+* Add the built-in setup guide and revise the repository documentation.
+* Adopt three-part version numbering without lowering the upgrade version.
+
+= Ver. 1.04 =
+* Compliance modifications
+* PHP 8.2 compatibility adjustments
+
+= Ver. 1.03 =
+* Compliance modifications
+* Minor improvements on the processing end
+* PHP PHP 8.3.2 version compatibility
+
+= Ver. 1.01 =
+* Corrected filesize attributes rescanning for additional image sizes
+* Verified PHP version compatibility
+
+= Ver. 1.00 =
+* Initial stable release

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AVIR Image Watermark, Resize & Optimize
  * Description: Automatically add text or logo watermarks, resize and compress images, generate alt text, and improve responsive image presentation.
- * Version:     1.5.1
+ * Version:     1.5.2
  * Author URI:  https://avirmedia.com
  * Requires at least: 4.9
  * Requires PHP: 7.0
@@ -25,7 +25,7 @@ if (!defined('ABSPATH')) exit;
 require_once __DIR__.'/includes/filename-normalization.php';
 
 // IDENTITY
-define('AVIR_RNW_PLG_VERSION',			'1.5.1');
+define('AVIR_RNW_PLG_VERSION',			'1.5.2');
 define('AVIR_RNW_PLG_DEBUG',			false); // Show Errors above layout overlay
 define('AVIR_RNW_PLUGIN_TITLE',			'AVIR Image Watermark, Resize & Optimize');
 define('AVIR_RNW_PLUGIN_MENU_NAME',		'AVIR Image Tools');

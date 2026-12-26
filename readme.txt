@@ -4,7 +4,7 @@ Tags: watermark, resize images, image optimization, image compression, alt text
 Requires at least: 4.9
 Tested up to: 7.2
 Requires PHP: 7.0
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,106 +12,142 @@ Automatically add text or logo watermarks, resize and compress images, generate 
 
 == Description ==
 
-Prepare images for publication without editing each file by hand. AVIR Image Watermark, Resize & Optimize combines automatic text or logo watermarks, image resizing, JPEG compression, filename cleanup and image alt text with responsive article image presentation. It is designed for publishers, photographers and image-heavy websites that need consistent branding and readable article layouts as part of the same upload and editing workflow.
+AVIR Image Watermark, Resize & Optimize prepares images on your server: automatically add watermarks, resize uploads, compress JPEGs, normalize filenames and generate image titles and alt text. Process new or existing Media Library images.
 
-Choose the features you need. Apply a text or image watermark automatically on upload, process existing Media Library images, or use the responsive image tools independently. All image processing takes place on your own hosting server.
+= Text and logo watermarking =
 
-= Image watermarking: text, logo and copyright =
-
-* Add a text watermark, JPEG graphic or transparent PNG logo to new JPEG and PNG uploads. Switch between text and image modes without losing either configuration.
-* Customize the font, style, color, relative text height, position, opacity and edge margins. Adjust graphic size and optional enlargement.
-* Preview your watermark with current, unsaved settings, including a newly selected logo, on a temporary sample before saving.
-* Choose which WordPress image sizes to watermark. Set filename exclusions and image dimension limits.
-* Watermark existing images individually in Media Library List view or in batches of up to 20 attachment IDs. Exclude individual images from processing when needed. Recorded file fingerprints help avoid repeat watermarking of unchanged files.
+Brand JPEG and PNG images with a logo or text watermark. Preview before applying and choose which sizes to process.
 
 = Image resizing and JPEG compression =
 
-* Automatically resize oversized primary JPEG and PNG images to fit your maximum width and height while preserving their proportions. Smaller images are not enlarged by resizing.
-* Adjust JPEG image quality to balance file size and visual detail. Optional interlacing changes how supported images load. WordPress generates additional image sizes; the resize limits apply to the primary image.
-* Process new uploads or selected existing images. Review measured file sizes before and after processing in Media Library List view.
-* Optionally retain the primary image and its existing JPEG/PNG sizes before processing, up to 8 MB per attachment, so they can be restored later. Processing is skipped when the requested backup cannot be made.
+Set maximum image dimensions and JPEG compression quality without stretching images. Optionally retain originals.
 
-= Image SEO: alt text, titles and clean filenames =
+= Image SEO and filenames =
 
-* Normalize filenames on new image uploads by cleaning repeated spaces, underscores, dashes and stray invisible characters. Choose lowercase or preserve original capitalization. Existing filenames and other uploads remain unchanged by this option.
-* Generate image titles and alternative text independently from descriptive filenames, retaining the original upload name for metadata even when the stored filename changes.
-* Preserve original capitalization, capitalize words or choose lowercase. Add optional alt text prefixes and suffixes. Review generated alt text to ensure it describes the image in context; automatic processing preserves existing nonempty alt text.
+Generate titles and alt text from filenames with optional capitalization, prefixes and suffixes. Clean uploaded filenames.
 
-= Improve image presentation in posts and pages =
+= Image presentation =
 
-Place images beside text, control responsive image widths and keep article layouts readable on smaller screens. The optional Classic Editor integration provides a compact image tools menu for alignment, spacing, responsive sizing, lightbox exclusion, image details and safe formatting reset where supported. Captioned images have more limited formatting controls. The Block Editor includes a clear-float block.
+Place responsive images beside text in the Classic Editor. Adjust formatting, lightbox and layout tweaks.
 
-An optional image lightbox lets visitors click matching images to view them in an overlay. Theme-dependent layout tweaks help reduce list marker overlap around floated images, clear selected headings and manage captions. Preview your theme at desktop and mobile widths before enabling these options across your site.
+== Usage Guide ==
 
-= Media Library tools and configuration backups =
+Open **AVIR Image Tools** in WordPress. Only Media Library information is enabled on fresh installations. Test each feature on a spare image.
 
-* Inspect attachment IDs, dimensions and image URLs in Media Library List view.
-* Export settings, text watermark and optionally the saved graphic for transfer to another site. Review imports before applying them and restore pre-import settings if needed.
-* Optionally restrict browser right-click menus and text selection. These restrictions cannot prevent copying or screenshots.
+**Keep original images:** Resizing, compression and watermarking change files. Back them up and optionally enable Retain original image files first.
 
-= Requirements and important information =
+= Automatically resize large images and compress JPEGs =
 
-Image processing supports JPEG and PNG and requires PHP GD with JPEG and PNG support. For safe atomic image replacement, a private server temporary directory outside the web root must be writable and on the same filesystem as the image files. If unavailable, image processing and restoration cannot replace files safely. The settings interface also requires PHP mbstring. Text font choices depend on server fonts and GD FreeType support; a built-in ASCII bitmap font is available without FreeType. No external image-processing service or account is required. The responsive insertion and caption workflows are designed for the Classic Editor, and layout tweaks depend on your theme.
+1. Open Resizing and select Enable resizing.
+2. Set Maximum width and Maximum height in pixels. For example, 1920 by 1920 fits oversized landscapes or portraits within those limits while preserving proportions. Smaller images are not enlarged.
+3. Under Image Processing, set Image quality for JPEG compression. Lower quality can reduce file size and detail. Interlacing changes how supported images load.
+4. Click Save Options, upload a test JPEG or PNG and check its dimensions, quality and file size.
 
-On a new installation only Media Library information is enabled. Turn on watermarking, resizing, image metadata or presentation tools as needed.
+Limits apply to the primary image, not all WordPress-generated sizes.
 
-**Keep original images.** Watermarking and resizing change image files. Enable Retain original image files before processing if you want the plugin to keep a recoverable copy within its storage limit. Deactivation does not undo processing. Keep a separate site backup and test on a spare image before processing your existing Media Library.
+= Automatically watermark images with a logo or text =
+
+Open Watermarking and choose a Watermark type to apply your logo, copyright notice or website address.
+
+**Image or logo watermark**
+
+1. Select Image / logo. Choose a JPEG or transparent PNG under Watermark image.
+2. Set relative size. Enable Watermark upscale to enlarge a small graphic.
+
+**Text watermark**
+
+1. Select Text and enter up to 150 characters.
+2. Choose font, style, color and text height. Text shrinks to fit margins or is skipped if it cannot fit.
+
+**Preview and enable automatic watermarking**
+
+1. Choose a position, edge margin and opacity for the watermark.
+2. Under Image Processing, choose size tokens to watermark (`all` includes all sizes).
+3. Click Preview watermark to check unsaved settings.
+4. Enable automatic watermarking, save and test a new upload. Check the selected sizes.
+
+Only the selected type is applied; switching modes keeps both configurations. Existing watermarks remain. New logos and previews: 12 megapixels and 20 MB maximum (server limits may be lower).
+
+= Generate image alt text and titles from filenames =
+
+Descriptive alt text supports accessibility and provides context for image search. Generate metadata from the original upload filename.
+
+1. Use descriptive filenames. Blue-Ceramic-Vase.jpg can become Blue Ceramic Vase.
+2. Under Meta Tagging, enable Generate image titles, Generate ALT text from filenames or both.
+3. Choose Metadata capitalization and optional prefixes or suffixes. Remove video still suffixes cleans recognized trailing video timecodes and still identifiers.
+4. Save, upload an image and review its Title and Alternative Text. Edit alt text for context.
+
+= Normalize image filenames on upload =
+
+Under Meta Tagging, enable Normalize image filenames to clean repeated spaces, underscores, dashes, smart quotes and invisible characters. Select Preserve filename capitalization to keep letter case. Save and test an upload.
+
+Filename cleanup is independent of metadata generation. Existing files and non-image uploads are unaffected; other upload filters still apply.
+
+= Batch resize, compress or watermark existing images =
+
+1. Back up originals and configure processing options.
+2. In Features, enable Show media ID data and save.
+3. Find attachment IDs in Media Library List view.
+4. Under Image Processing, enter up to 20 comma-separated IDs in Image IDs to process. Save and inspect a small batch.
+
+Use AVIR image tools in List view to process single images and inspect measured file sizes. Unchanged files with recorded watermark fingerprints are skipped on repeat watermarking; older or externally changed images may receive another watermark.
+
+= Control processing and restore original image files =
+
+Under Image Processing, set filename exclusions or size limits. AVIR processing exclusion skips individual attachments.
+
+Enable Retain original image files before processing to store up to 8 MB of JPEG/PNG files per attachment in the database. AVIR skips processing if the required backup fails. In Media Library List view, use AVIR image tools > Restore retained originals. The file set and path must match. Files are restored to their pre-AVIR state, not necessarily before WordPress resized them.
+
+= Insert responsive images and control article layout =
+
+1. In Features, select Enable features and Dynamic size images.
+2. In the Classic Editor, choose image, alignment and size through Add Media.
+3. Enable AVIR editor tools to adjust width, alignment, spacing and lightbox options via the toolbar icon. Responsive widths require Dynamic size images and a medium, large or full-size image.
+
+Use native caption controls; Undo reverses edits. In the Block Editor, use the AVIR Clear Float block. Select Enable tweaks to adjust floated headings, overlapping lists and captions. Preview on desktop and mobile.
+
+= Enable an image lightbox =
+
+Under Features, select Image lightbox and save. Matching images open in a lightbox overlay when clicked (default class fragment: `wp-image-`).
+
+= Back up or transfer plugin settings =
+
+Under Maintenance > Export or import configuration, export a ZIP (JSON without PHP ZIP support) with settings and an optional embedded logo up to 2 MB. Upload a backup, select Validate & Preview Import, review changes, and select Confirm & Import Configuration. Test imported theme-sensitive settings before enabling them. Restore pre-import settings can undo the last import in the same version if the previous graphic is available.
+
+= Complete documentation =
+
+For complete instructions and troubleshooting, open **AVIR Image Tools > Setup & User Guide**. Select Detailed instructions in settings to jump to the relevant guide section.
 
 == Installation ==
 
-1. In WordPress administration, open Plugins > Add New. Install the plugin from the directory, or use Upload Plugin to install the supplied ZIP.
+1. In WordPress, go to Plugins > Add New. Search for AVIR Image Watermark, Resize & Optimize or use Upload Plugin.
 2. Activate the plugin and open AVIR Image Tools in the admin menu.
-3. Set your dimensions under Resizing or choose Image / logo or Text under Watermarking. Click Preview watermark to check your current choices if applicable. Select Enable automatic watermarking or Enable resizing, then click Save Options.
-4. Upload a test image and inspect the result in Media Library. Open Setup & User Guide for detailed instructions and troubleshooting.
+3. Follow the Usage Guide and click Save Options.
+4. Test with a spare image before processing important media.
 
-For updates, install the ZIP over the installed plugin. Back up the database and uploads first.
-
+Before updating, back up your database and uploads. Update normally through WordPress or install the new ZIP over the existing plugin without uninstalling.
 
 == Frequently Asked Questions ==
 
-= Can I add a text watermark or logo? =
+= What are the requirements? =
 
-Yes. Select Text under Watermark type and enter up to 150 characters, including a website address if desired. Choose regular, bold, italic or bold italic, along with the font family, color and text height. Click Preview watermark before saving to see the current settings on a sample. New logo uploads and preview graphics are limited to 12 megapixels and 20 MB; your server may set a lower upload limit. The text shrinks to fit the image margins. On very small thumbnails, text that cannot fit is skipped. For a logo or custom design, select Image / logo and upload a JPEG or transparent PNG.
+WordPress 4.9+, PHP 7.0+, PHP mbstring and GD with JPEG/PNG support. Safe file replacement requires a writable private temporary directory outside the web root, on the uploads filesystem. Text fonts depend on GD FreeType and installed fonts; an ASCII bitmap font works without FreeType. No external service or account is needed.
 
-= Will every image size be resized? =
+= Will image titles or alt text be overwritten? =
 
-The resize settings apply to the primary image. WordPress generates additional sizes. Use the watermark size tokens to choose which of those files receive the watermark.
+Distinct supplied titles and existing attachment titles are kept. Automatic processing preserves nonempty alt text; explicit batches can replace it. AVIR does not add HTML title attributes to article images.
 
-= Can I watermark images already in the Media Library? =
+= Does the plugin change my theme on activation? =
 
-Yes. In Media Library List view, open AVIR image tools under the image, or enter the attachment IDs under Image Processing. Back up the files first. Unchanged files watermarked by this release are identified by their recorded fingerprints. Watermarks from earlier releases or other plugins cannot be detected reliably.
+Presentation tools are optional and theme-dependent. Existing installations retain saved settings. Right-click restrictions cannot prevent downloading or screenshots.
 
-= Does activating the plugin change my theme? =
+= Where are my data and backups stored? =
 
-Not on a new installation. Responsive sizing, list spacing, heading and content float clearance, caption changes and lightbox are optional. Enable them one at a time and check the same article on desktop and mobile. Existing installations retain their earlier settings, including automatic content clearance.
+Settings, snapshots and retained originals use database storage. Deactivation preserves data. Uninstall removes settings and snapshots but keeps media, watermark files, retained originals and old backups. Restrict access to legacy JSON backups under uploads. Discard retained backups via AVIR image tools.
 
-= Does the plugin rename existing images? =
+= Where can I get support? =
 
-No. Normalize image filenames is optional and applies only to new verified image uploads, including supported sideloads. The plugin keeps international letters and offers an option to preserve capitalization. WordPress and other upload filters still apply their filename rules. Existing installations retain filename normalization for images; documents and other files are no longer affected.
-
-= How are image titles and alt text created? =
-
-Under Meta Tagging, enable Generate image titles, Generate ALT text from filenames, or both. Choose Metadata capitalization. For example, Blue-Ceramic-Vase.jpg becomes Blue Ceramic Vase when original capitalization is preserved. The original upload name is retained for metadata even if the stored filename is normalized. Existing nonempty alt text is preserved on automatic processing; an explicit batch operation can replace it. Distinct supplied titles are kept. Regenerating metadata or running a batch does not rewrite the attachment title. Review the generated alt text in context for accessibility. The plugin does not add HTML title attributes to images in articles.
-
-= How do I place responsive images beside text? =
-
-Enable Features and Dynamic size images. With the Classic Editor, choose Add Media, select the image, alignment and size, and insert it. The plugin adds responsive classes. Use Tweaks to adjust list spacing, heading clearance or captions if needed. Preview your theme on desktop and mobile.
-
-= How do I use the image tools icon? =
-
-Under Features, enable AVIR editor tools and save. Open a Classic Editor post, click an image, then open the image icon in the toolbar. The menu shows applicable options and current selections. Responsive width requires Dynamic size images and a medium, large or full-size image. Captioned images support compatible responsive widths; use the native caption controls for other formatting. The spacing and lightbox exclusion options apply to uncaptioned images. Clear floating images and Insert vertical spacer place a new element after the selected content rather than replacing text. Reset AVIR formatting removes the plugin sizing, spacing and lightbox exclusion classes from an uncaptioned image, leaving its WordPress classes and alignment in place. Use Undo to reverse an edit. For the selected image, Image properties shows the attachment ID when available, dimensions, alt text and URL.
-
-= Can I remove a watermark or restore the original image? =
-
-Enable Retain original image files in Image Processing before processing an image. The plugin stores up to 8 MB of existing JPEG/PNG files per attachment in the database and skips processing if the backup cannot be made. Use Media Library List view > AVIR image tools > Restore retained originals. Restoration requires the same file set and path. This restores files as they were before AVIR processing, not images already altered before the backup. Keep an external backup.
-
-= Where are settings and backups stored? =
-
-Settings, configuration snapshots and optional retained originals are stored in the WordPress database. Under Maintenance, open Export or import configuration to download a versioned ZIP (or JSON without PHP ZIP support). It includes the currently saved graphic if selected, up to 2 MB, and settings including both watermark modes. The logo is embedded in the backup and restored on import; it is not a separate image download. The import preview rejects unknown future versions and invalid values, leaves missing settings alone and disables imported theme-sensitive features unless you opt in. Legacy JSON backups cannot recover graphics from old absolute paths. Existing legacy backup files and uploaded images are retained. Uninstall removes settings and database snapshots. It does not delete uploaded media, watermark files, retained original-image backups or old backup files. Discard retained originals individually in AVIR image tools if you no longer need them. Restrict access to legacy JSON backups under uploads.
-
-= Where can I get help? =
-
-Open AVIR Image Tools > Setup & User Guide. For additional help, use the [Avir Media support form](https://avirmedia.com/support.php).
+Use the [Avir Media support form](https://avirmedia.com/support.php).
 
 == Screenshots ==
 
@@ -128,75 +164,9 @@ Open AVIR Image Tools > Setup & User Guide. For additional help, use the [Avir M
 
 == Changelog ==
 
-= 1.5.1 =
-* Address the initial WordPress.org review: validate configuration imports before staging, protect temporary files, escape generated image attributes, and use a prefixed clear-float shortcode.
-* Remove private-site migration and review prompts from the public release. Keep the plugin independent of other installed plugins. Directory-only assets are supplied separately.
-* Keep existing saved watermarks and responsive layout classes. New plugin-owned files use the current uploads directory.
+= 1.5.2 =
+* Add a compact user manual to the WordPress.org listing.
+* Improve the built-in Setup & User Guide with larger text, clear sections and step-by-step instructions.
+* Update the WordPress.org banner branding without changing plugin functionality.
 
-= 1.5.0 =
-* Improved WordPress coding standards compliance, input validation, output escaping and translation support.
-* Preserved automatic settings recovery, media protection, existing image presentation styles and lightbox behavior.
-* Removed unused legacy debugging and file-writing code.
-
-= 1.4.9 =
-* Improve the plugin listing and setup guidance for watermarking, image resizing, JPEG compression, image SEO and responsive presentation.
-* Display the Setup & User Guide on a white background without changing article layouts or the editor styles.
-
-= 1.4.8 =
-* Recover interrupted settings saves automatically when the database connection closes. Show a Check again button when another update is running, without resetting saved settings or interrupting active work.
-* Use clearer settings and upload messages, with technical details kept in the server log. Protect settings reads and exports from overlapping changes.
-
-= 1.4.7 =
-* Show actionable errors instead of a blank settings page for rejected or incomplete submissions. Report upload errors and log unexpected PHP failures with the failed settings step.
-* Save graphic watermarks without generating the resized cache during the settings request. The cache is created as needed during image processing. Preserve existing graphics on upload failure and use the same size limits for new graphics as the preview.
-
-= 1.4.6 =
-* Fixed a recursive upload-directory lookup that could cause an HTTP 500 error when saving a new graphic watermark. Existing settings and watermark storage paths remain unchanged.
-
-= 1.4.5 =
-* Preview current graphic or text watermark settings without saving, including a newly selected logo. Render on a temporary sample without writing a watermark cache.
-* Replace the Classic Editor text menu with a compact image icon, contextual formatting controls, help and native undo support. Reuse responsive classes and leave existing layout stylesheets unchanged.
-* Add filename cleanup for repeated separators, smart quotes and stray invisible characters. Optionally preserve filename capitalization. Include the setting in configuration backups.
-
-= 1.4.4 =
-* Add version-aware configuration export and import with graphic transfer, a review step, safe layout defaults and a pre-import rollback snapshot.
-* Preserve upload filename capitalization for metadata. Add separate title and alt text controls, spacing options and optional video still suffix cleanup.
-* Retain the selected settings tab after saving and add feature discovery and an animated settings loader.
-* Add optional private original-file backups and restoration, per-image processing exclusions, individual processing and duplicate-watermark protection for recorded files.
-* Add optional Classic Editor formatting controls and a clear-float block for the Block Editor. Keep the existing responsive image layout rules.
-* Make Media Library information independent of the Features master switch. Add an occasional, dismissible review invitation on the settings page.
-
-= 1.4.3 =
-* Adopt the AVIR Image Watermark, Resize & Optimize name and AVIR Image Tools menu.
-* Add a guarded migration from the previous plugin folder while retaining existing settings and uploads paths.
-* Make image filename normalization and automatic content float clearance optional; disable both on fresh installations.
-* Enable Media Library information only by default and add guidance for testing theme-dependent features individually.
-* Preview saved text and graphic watermarks without processing Media Library images.
-
-= 1.4.2 =
-* Add native text watermarks with a choice of font family, style, color and relative text height. Keep existing graphic watermark settings when switching types.
-* Generate title-case alternative text from filenames and normalize default Media Library titles for new uploads without replacing distinct custom titles.
-
-= 1.4.1 =
-* Restrict image and watermark file operations to the site's uploads directory and verify batch processing permissions.
-* Keep the previous watermark if a replacement upload fails. Use temporary files when writing processed images.
-* Generate layout CSS from saved settings without rewriting the original stylesheet files.
-* Store new settings snapshots in the database and preserve existing media on uninstall.
-* Add the built-in setup guide and revise the repository documentation.
-* Adopt three-part version numbering without lowering the upgrade version.
-
-= Ver. 1.04 =
-* Compliance modifications
-* PHP 8.2 compatibility adjustments
-
-= Ver. 1.03 =
-* Compliance modifications
-* Minor improvements on the processing end
-* PHP PHP 8.3.2 version compatibility
-
-= Ver. 1.01 =
-* Corrected filesize attributes rescanning for additional image sizes
-* Verified PHP version compatibility
-
-= Ver. 1.00 =
-* Initial stable release
+See changelog.txt in the plugin for the full release history.
