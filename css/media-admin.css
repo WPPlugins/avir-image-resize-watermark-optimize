@@ -1,0 +1,35 @@
+.manage-column.column-show_id {width:140px;}
+.avir-media-fsize {
+	font-size: 0.9em;
+	font-style: italic;
+	color: #999;
+}
+.avir-medialib-ids {
+	overflow: hidden;
+	margin-top: 3px;
+	border: 1px dashed #BBB;
+	border-radius: 3px;
+	background-color: rgba(20,20,20,0.08);
+}
+.avir-medialib-sizeblock {
+	margin: 3px;
+	padding: 6px;
+	background-color: rgba(255,255,255,0.8);
+}
+.avir-medialib-sizehead {
+	padding-top: 2px;
+	font-weight: bold;
+}
+.avir-url-tip {
+	font-weight: normal;
+}
+.avir-iptooltip {
+	position: fixed;
+	z-index: 9999;
+	background-color: rgba(50,50,50,0.8);
+	color: #fff;
+	padding: 8px 12px;
+	border-radius: 6px;
+	font-size: 12px;
+	pointer-events: none;
+}

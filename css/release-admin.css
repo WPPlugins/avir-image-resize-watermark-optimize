@@ -1,0 +1,9 @@
+/* Settings screen only. Existing front-end and admin stylesheets are retained. */
+.avir-rnw-discovery { margin: 12px 0; padding: 12px; background: #fff; border: 1px solid #c3c4c7; }
+.avir-rnw-discovery summary { cursor: pointer; font-weight: 600; }
+.avir-rnw-discovery ul { margin: 8px 0; list-style: disc inside; }
+.avir-rnw-spinner { display: block; width: 34px; height: 34px; border: 4px solid rgba(128,128,128,.4); border-top-color: currentColor; border-radius: 50%; margin: 0 auto 12px; animation: avir-rnw-spin .85s linear infinite; }
+@keyframes avir-rnw-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .avir-rnw-spinner { animation: none; } }
+.avir-modal-pu .avir-rnw-spinner { color: #fff; }
+.avir-modal-pu .avir-modal-pu-text { font-size: clamp(18px, 4vw, 32px); margin: 0 12px; }

@@ -1,0 +1,18 @@
+/* Only loaded on the Setup & User Guide screen. */
+.avir-rnw-guide {
+    box-sizing: border-box;
+    background: #fff;
+    color: #1d2327;
+    padding: clamp(16px, 3vw, 36px);
+    min-height: 75vh;
+    overflow-wrap: anywhere;
+}
+.avir-rnw-guide h1, .avir-rnw-guide h2 { color: #1d2327; }
+.avir-rnw-guide p, .avir-rnw-guide li { max-width: 100ch; font-size: 14px; line-height: 1.65; }
+.avir-rnw-guide nav { margin: 24px 0; }
+.avir-rnw-guide nav ul { list-style: disc; padding-inline-start: 24px; }
+.avir-rnw-guide section { margin-top: 28px; }
+.avir-rnw-guide a { color: #135e96; text-decoration: underline; }
+.avir-rnw-guide a:focus-visible { outline: 2px solid #135e96; outline-offset: 3px; }
+/* The rest of this documentation screen is white as well. */
+#wpcontent, #wpbody-content { background: #fff; }
